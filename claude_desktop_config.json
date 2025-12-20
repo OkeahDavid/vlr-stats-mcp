@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vlr-stats": {
+      "command": "wsl",
+      "args": [
+        "/home/<your-wsl-username>/projects/vlr-stats-mcp/.venv/bin/python",
+        "/home/<your-wsl-username>/projects/vlr-stats-mcp/src/vlr_mcp.py"
+      ]
+    }
+  }
+}
