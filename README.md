@@ -64,7 +64,7 @@ Add the MCP server to your Claude Desktop configuration:
 }
 ```
 
-📖 **For detailed setup instructions including WSL, Windows, and macOS configurations, see [SETUP.md](SETUP.md)**
+**For detailed setup instructions including WSL, Windows, and macOS configurations, see [SETUP.md](SETUP.md)**
 
 After adding the configuration, restart Claude Desktop completely and the VLR Stats tools will be available!
 
@@ -99,6 +99,7 @@ Once integrated, you can ask Claude:
 | `get_team_rankings(region)` | Returns top 20 ranked teams by region |
 | `get_team_matches(team_name, limit, match_type)` | Returns team-specific matches (recent/upcoming) |
 | `search_team(team_name)` | Search for a specific team |
+| `get_events(status)` | Returns VALORANT tournaments and events |
 | `get_player_stats(player_name, timespan)` | Returns player profile with detailed agent statistics (timespan: 30d, 60d, 90d, all) |
 
 ### Player Stats Details
@@ -109,7 +110,19 @@ The `get_player_stats` tool provides comprehensive agent performance data includ
 - **Highest ACS agent** - Agent with highest average combat score
 - **Per-agent statistics**: Rating, ACS, K:D, ADR, KAST, KPR, APR, FK/FD ratios
 - **Time filtering**: View stats for last 30/60/90 days or all time
-| `get_events(status)` | Returns VALORANT tournaments and events |
+
+## Testing
+
+Run the comprehensive test suite to verify all tools:
+
+```bash
+python test_tools.py
+```
+
+This will test:
+- MCP server initialization
+- All 7 data scraping tools
+- Connection to VLR.gg
 
 ## Development
 
