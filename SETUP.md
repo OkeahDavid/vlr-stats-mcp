@@ -2,12 +2,14 @@
 
 ## Installation
 
-1. **Install dependencies:**
+1. **Install dependencies with uv:**
 ```bash
-python -m venv .venv
+uv venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+uv pip install -e .
 ```
+
+> Don't have uv? Install it: `pip install uv` or see [uv docs](https://github.com/astral-sh/uv)
 
 2. **Test the server:**
 ```bash
@@ -109,5 +111,6 @@ python src/vlr_mcp.py
 
 **Still not working?**
 - Check Claude Desktop logs: `%APPDATA%\Claude\logs` (Windows) or `~/.config/Claude/logs` (Linux)
-- Ensure all dependencies are installed: `pip list`
+- Ensure all dependencies are installed: `uv pip list`
 - Verify Python 3.10+: `python --version`
+- Run the test suite: `python test_tools.py`
