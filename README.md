@@ -2,6 +2,31 @@
 
 A Model Context Protocol (MCP) server that provides Claude with access to VLR.gg VALORANT esports data. Built with FastMCP for easy integration with Claude Desktop.
 
+<img width="807" height="667" alt="image" src="https://github.com/user-attachments/assets/a88fad42-ee2e-425d-b515-2d513508ed2d" />
+
+## Sample Response
+```
+Player Profile: aspas
+Timespan: ALL
+Current Team: MIBR
+Team Page: https://www.vlr.gg/team/7386/mibr
+Profile: https://www.vlr.gg/player/8480/aspas
+
+--- Agent Statistics (ALL) ---
+
+1. Jett - (226) 51%
+   Rating: 1.26 | ACS: 249.8 | K:D: 1.45
+   Rounds: 4749 | ADR: 158.8 | KAST: 75%
+   KPR: 0.91 | APR: 0.15 | FK/FD: 0.19/0.11
+   Kills: 4303 | Deaths: 2977
+
+2. Raze - (112) 26%
+   Rating: 1.19 | ACS: 247.0 | K:D: 1.25
+   Rounds: 2332 | ADR: 164.2 | KAST: 76%
+   KPR: 0.87 | APR: 0.20 | FK/FD: 0.16/0.11
+   Kills: 2018 | Deaths: 1614
+```
+
 ## Features
 
 This MCP server provides the following tools to access VALORANT esports data:
