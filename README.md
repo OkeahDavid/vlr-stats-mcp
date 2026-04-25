@@ -149,6 +149,20 @@ This will test:
 - All 7 data scraping tools
 - Connection to VLR.gg
 
+## Project Structure
+
+```
+src/
+  vlr_mcp.py           # Main MCP server (composes tool modules)
+  config.py            # Shared configuration (base URL, headers, timeouts)
+  tools/
+    matches.py         # get_upcoming_matches, get_match_results
+    teams.py           # get_team_rankings, search_team, get_team_matches
+    players.py         # get_player_stats
+    events.py          # get_events
+test_tools.py          # Comprehensive test suite
+```
+
 ## Development
 
 Built with:
