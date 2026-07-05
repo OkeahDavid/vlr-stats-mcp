@@ -6,6 +6,7 @@ from src.tools.matches import mcp as matches_server
 from src.tools.teams import mcp as teams_server
 from src.tools.players import mcp as players_server
 from src.tools.events import mcp as events_server
+from src.tools.stats import mcp as stats_server
 
 # Main server that composes all tool modules
 mcp = FastMCP("VLR Stats")
@@ -14,6 +15,7 @@ mcp.mount(matches_server)
 mcp.mount(teams_server)
 mcp.mount(players_server)
 mcp.mount(events_server)
+mcp.mount(stats_server)
 
 
 def main():
