@@ -31,18 +31,29 @@ Profile: https://www.vlr.gg/player/8480/aspas
 
 This MCP server provides the following tools to access VALORANT esports data:
 
-**General Information:**
+**Matches:**
 - **get_upcoming_matches** - Get upcoming VALORANT matches with team names, events, and timing
+- **get_live_matches** - Get matches that are currently LIVE, with the live map score
 - **get_match_results** - View recent match results with scores and events
+- **get_match_details** - Full detail for a single match: map veto, per-map scores, and the per-player scoreboard (agent, ACS, K/D/A, ADR)
+
+**Teams:**
 - **get_team_rankings** - Access current team rankings (top 20 by region)
-- **get_events** - Browse ongoing, upcoming, and completed VALORANT tournaments
-
-**Team-Specific:**
+- **search_team** - Look up a team's profile: tag, active roster, and staff
 - **get_team_matches** - Get recent or upcoming matches for a specific team
-- **search_team** - Search for specific teams and get their information
+- **get_head_to_head** - Head-to-head W-L record and past meetings between two teams
 
-**Player-Specific:**
+**Events:**
+- **get_events** - Browse ongoing, upcoming, and completed VALORANT tournaments
+- **get_event_details** - Prize pool, dates, location, and participating teams for a single event
+
+**Players & Stats:**
 - **get_player_stats** - Get detailed player profile with agent statistics and performance metrics (supports time filtering: 30d, 60d, 90d, all)
+- **get_stats_leaderboard** - Top players by Rating/ACS/K:D across a region and time window (30d/60d/90d), with paging
+- **get_agent_stats** - Per-event agent pick rates and per-map attack/defense win rates
+
+**News:**
+- **get_news** - Recent VALORANT esports articles (title, blurb, date, author)
 
 ## Quick Start
 
@@ -98,34 +109,48 @@ After adding the configuration, restart Claude Desktop completely and the VLR St
 Once integrated, you can ask Claude:
 
 **General Queries:**
+- "What VALORANT matches are live right now?"
 - "What are the upcoming VALORANT matches?"
 - "Show me recent match results"
+- "Break down the G2 vs Xi Lai Gaming match map by map"
 - "What are the current team rankings?"
 - "What VALORANT events are happening now?"
+- "Who's playing at Esports World Cup 2026 and what's the prize pool?"
 
 **Team-Specific Queries:**
 - "What are G2 Esports' last 5 games?"
 - "When does Paper Rex play next?"
-- "Show me Sentinels' recent matches"
+- "Who's on the Sentinels roster?"
+- "What's the head-to-head record between Sentinels and LOUD?"
 
-**Player-Specific Queries:**
+**Player & Stats Queries:**
 - "What's aspas's most used agent in the last 90 days?"
-- "Show me TenZ's agent statistics for all time"
 - "Which agent does Demon1 have the best K:D with?"
-- "What are Less's stats in the last 30 days?"
-- "Show me Chronicle's performance across all agents"
+- "Who are the top 10 players in EU over the last 30 days?"
+- "Which agents are most picked at Esports World Cup 2026?"
+
+**News:**
+- "What's the latest VALORANT roster news?"
+- "Catch me up on recent VLR headlines"
 
 ## Tools Reference
 
 | Tool | Description |
 |------|-------------|
 | `get_upcoming_matches(limit)` | Returns upcoming VALORANT matches |
+| `get_live_matches()` | Returns matches that are currently live, with map score |
 | `get_match_results(limit)` | Returns recent match results with scores |
+| `get_match_details(match, players_per_team)` | Returns veto, per-map scores, and per-player scoreboards for a match |
 | `get_team_rankings(region)` | Returns top 20 ranked teams by region |
-| `get_team_matches(team_name, limit, match_type)` | Returns team-specific matches (recent/upcoming) |
-| `search_team(team_name)` | Search for a specific team |
+| `search_team(team_name)` | Returns a team's tag, roster, and staff |
+| `get_team_matches(team_name, limit, match_type)` | Returns team-specific matches (results/upcoming) |
+| `get_head_to_head(team1, team2, limit)` | Returns the W-L record and past meetings between two teams |
 | `get_events(status)` | Returns VALORANT tournaments and events |
+| `get_event_details(event)` | Returns prize/dates/location and participating teams for an event |
 | `get_player_stats(player_name, timespan)` | Returns player profile with detailed agent statistics (timespan: 30d, 60d, 90d, all) |
+| `get_stats_leaderboard(region, timespan, limit, min_rounds, page)` | Returns the player stats leaderboard for a region/window (30d/60d/90d), paged |
+| `get_agent_stats(event, top)` | Returns per-event agent pick rates and per-map ATK/DEF win rates |
+| `get_news(limit)` | Returns recent VALORANT esports news articles |
 
 ### Player Stats Details
 
@@ -146,7 +171,7 @@ python test_tools.py
 
 This will test:
 - MCP server initialization
-- All 7 data scraping tools
+- All data-scraping tools
 - Connection to VLR.gg
 
 ## Project Structure
@@ -154,12 +179,15 @@ This will test:
 ```
 src/
   vlr_mcp.py           # Main MCP server (composes tool modules)
-  config.py            # Shared configuration (base URL, headers, timeouts)
+  config.py            # Shared config + fetch/cache/search helpers
   tools/
-    matches.py         # get_upcoming_matches, get_match_results
-    teams.py           # get_team_rankings, search_team, get_team_matches
+    matches.py         # get_upcoming_matches, get_live_matches, get_match_results, get_match_details
+    teams.py           # get_team_rankings, search_team, get_team_matches, get_head_to_head
     players.py         # get_player_stats
-    events.py          # get_events
+    events.py          # get_events, get_event_details
+    stats.py           # get_stats_leaderboard
+    agents.py          # get_agent_stats
+    news.py            # get_news
 test_tools.py          # Comprehensive test suite
 ```
 
