@@ -31,6 +31,12 @@ from src.tools.events import (
 from src.tools.stats import (
     get_stats_leaderboard as _get_stats_leaderboard,
 )
+from src.tools.news import (
+    get_news as _get_news,
+)
+from src.tools.agents import (
+    get_agent_stats as _get_agent_stats,
+)
 
 # @mcp.tool() wraps functions into FunctionTool objects; unwrap to call directly
 get_upcoming_matches = _get_upcoming_matches.fn
@@ -45,6 +51,8 @@ get_player_stats = _get_player_stats.fn
 get_events = _get_events.fn
 get_event_details = _get_event_details.fn
 get_stats_leaderboard = _get_stats_leaderboard.fn
+get_news = _get_news.fn
+get_agent_stats = _get_agent_stats.fn
 
 
 BASE_URL = "https://www.vlr.gg"
@@ -208,6 +216,30 @@ async def test_get_stats_leaderboard_invalid_timespan():
     return "OK — invalid timespan rejected"
 
 
+async def test_get_stats_leaderboard_pagination():
+    """Test that leaderboard paging returns a later rank window."""
+    result = await get_stats_leaderboard(region="all", timespan="30d", limit=5, page=2)
+    assert isinstance(result, str)
+    assert "Stats Leaderboard" in result or "out of range" in result
+    return f"OK — {len(result)} chars"
+
+
+async def test_get_news():
+    """Test fetching news via the real tool."""
+    result = await get_news(limit=5)
+    assert isinstance(result, str)
+    assert "Recent VALORANT News" in result or "No news" in result
+    return f"OK — {len(result)} chars"
+
+
+async def test_get_agent_stats():
+    """Test fetching event agent stats via the real tool."""
+    result = await get_agent_stats(event="2952")
+    assert isinstance(result, str)
+    assert "Agent Composition" in result or "No agent stats" in result
+    return f"OK — {len(result)} chars"
+
+
 async def test_get_player_stats():
     """Test fetching player stats via the real tool."""
     result = await get_player_stats(player_name="TenZ", timespan="all")
@@ -245,6 +277,9 @@ async def test_all_tools():
         ("get_head_to_head", test_get_head_to_head),
         ("get_stats_leaderboard", test_get_stats_leaderboard),
         ("get_stats_leaderboard (bad timespan)", test_get_stats_leaderboard_invalid_timespan),
+        ("get_stats_leaderboard (page 2)", test_get_stats_leaderboard_pagination),
+        ("get_news", test_get_news),
+        ("get_agent_stats", test_get_agent_stats),
         ("get_player_stats", test_get_player_stats),
         ("get_player_stats (bad timespan)", test_get_player_stats_invalid_timespan),
     ]

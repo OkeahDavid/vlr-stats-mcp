@@ -23,6 +23,7 @@ async def get_stats_leaderboard(
     timespan: str = "30d",
     limit: int = 15,
     min_rounds: int = 100,
+    page: int = 1,
 ) -> str:
     """
     Get the VLR.gg player stats leaderboard (top performers), filterable by region
@@ -33,8 +34,9 @@ async def get_stats_leaderboard(
                 "la-s", "la-n", "oce", "mn", "gc" (default: "all")
         timespan: Rolling window - "30d", "60d", or "90d" (default: "30d").
                   Note: all-time is not supported by VLR's stats page.
-        limit: Number of players to return (default: 15)
+        limit: Number of players per page (default: 15)
         min_rounds: Minimum rounds played to qualify (default: 100)
+        page: 1-based page number for paging past the top `limit` (default: 1)
 
     Returns:
         Formatted leaderboard with Rating, ACS, K:D, KAST, ADR, and HS%
@@ -42,6 +44,8 @@ async def get_stats_leaderboard(
     if timespan not in VALID_TIMESPANS:
         return (f"Invalid timespan '{timespan}'. The stats leaderboard supports: "
                 f"{', '.join(VALID_TIMESPANS)}.")
+    if page < 1:
+        page = 1
 
     params = {
         "event_group_id": "all",
@@ -93,18 +97,25 @@ async def get_stats_leaderboard(
             values[col] = cells[i].get_text(" ", strip=True) if i is not None and i < len(cells) else "-"
 
         entries.append({"name": name, "team": team, "values": values})
-        if len(entries) >= limit:
-            break
 
     if not entries:
         return f"No qualifying players for region '{region}' ({timespan}, min {min_rounds} rounds)."
 
+    start = (page - 1) * limit
+    page_entries = entries[start:start + limit]
+    if not page_entries:
+        total_pages = (len(entries) + limit - 1) // limit
+        return (f"Page {page} is out of range — only {len(entries)} qualifying players "
+                f"({total_pages} page(s) at {limit} per page).")
+
     region_label = "All regions" if region == "all" else region.upper()
-    result = f"VALORANT Stats Leaderboard — {region_label}, last {timespan} (top {len(entries)}):\n\n"
-    for i, e in enumerate(entries, 1):
+    result = (f"VALORANT Stats Leaderboard — {region_label}, last {timespan} "
+              f"(ranks {start + 1}-{start + len(page_entries)} of {len(entries)}):\n\n")
+    for offset, e in enumerate(page_entries):
+        rank = start + offset + 1
         team_str = f" [{e['team']}]" if e["team"] else ""
         v = e["values"]
-        result += f"{i}. {e['name']}{team_str}\n"
+        result += f"{rank}. {e['name']}{team_str}\n"
         result += (f"   Rating: {v['R 2.0']} | ACS: {v['ACS']} | K:D: {v['K:D']} | "
                    f"KAST: {v['KAST']} | ADR: {v['ADR']} | HS%: {v['HS%']}\n")
 

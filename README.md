@@ -49,7 +49,11 @@ This MCP server provides the following tools to access VALORANT esports data:
 
 **Players & Stats:**
 - **get_player_stats** - Get detailed player profile with agent statistics and performance metrics (supports time filtering: 30d, 60d, 90d, all)
-- **get_stats_leaderboard** - Top players by Rating/ACS/K:D across a region and time window (30d/60d/90d)
+- **get_stats_leaderboard** - Top players by Rating/ACS/K:D across a region and time window (30d/60d/90d), with paging
+- **get_agent_stats** - Per-event agent pick rates and per-map attack/defense win rates
+
+**News:**
+- **get_news** - Recent VALORANT esports articles (title, blurb, date, author)
 
 ## Quick Start
 
@@ -123,6 +127,11 @@ Once integrated, you can ask Claude:
 - "What's aspas's most used agent in the last 90 days?"
 - "Which agent does Demon1 have the best K:D with?"
 - "Who are the top 10 players in EU over the last 30 days?"
+- "Which agents are most picked at Esports World Cup 2026?"
+
+**News:**
+- "What's the latest VALORANT roster news?"
+- "Catch me up on recent VLR headlines"
 
 ## Tools Reference
 
@@ -139,7 +148,9 @@ Once integrated, you can ask Claude:
 | `get_events(status)` | Returns VALORANT tournaments and events |
 | `get_event_details(event)` | Returns prize/dates/location and participating teams for an event |
 | `get_player_stats(player_name, timespan)` | Returns player profile with detailed agent statistics (timespan: 30d, 60d, 90d, all) |
-| `get_stats_leaderboard(region, timespan, limit, min_rounds)` | Returns the player stats leaderboard for a region/window (30d/60d/90d) |
+| `get_stats_leaderboard(region, timespan, limit, min_rounds, page)` | Returns the player stats leaderboard for a region/window (30d/60d/90d), paged |
+| `get_agent_stats(event, top)` | Returns per-event agent pick rates and per-map ATK/DEF win rates |
+| `get_news(limit)` | Returns recent VALORANT esports news articles |
 
 ### Player Stats Details
 
@@ -175,6 +186,8 @@ src/
     players.py         # get_player_stats
     events.py          # get_events, get_event_details
     stats.py           # get_stats_leaderboard
+    agents.py          # get_agent_stats
+    news.py            # get_news
 test_tools.py          # Comprehensive test suite
 ```
 
